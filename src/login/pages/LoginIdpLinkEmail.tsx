@@ -25,11 +25,11 @@ export default function LoginIdpLinkEmail({ kcContext, i18n }: Props) {
             displayInfo={false}
         >
             <div className="flex flex-col gap-4">
-                <p className="text-sm text-white/80 leading-6">
+                <p className="text-sm text-zinc-700 leading-6">
                     An email with instructions to link {providerName} account <strong>{username}</strong> with your Regtransfers account has been sent to you.
                 </p>
 
-                <p className="text-sm text-white/80 leading-6">
+                <p className="text-sm text-zinc-700 leading-6">
                     Haven't received a verification code in your email? Check your spam/junk folder. If you still can't find it, click the button below.
                 </p>
 
@@ -41,7 +41,7 @@ export default function LoginIdpLinkEmail({ kcContext, i18n }: Props) {
                             type="submit"
                             id="kc-resend"
                             size="lg"
-                            className="w-full border border-white/30 bg-white/10 hover:bg-white/20 text-white"
+                            className="w-full border border-zinc-300 bg-white hover:bg-zinc-50 text-zinc-900"
                         >
                             Re-send verification email
                         </Button>
@@ -49,10 +49,10 @@ export default function LoginIdpLinkEmail({ kcContext, i18n }: Props) {
                 </div>
 
                 {/* Try Another Way link */}
-                <div className="border-t border-white/20 pt-4 text-center">
+                <div className="border-t border-zinc-200 pt-4 text-center">
                     <a
                         href={url.loginRestartFlowUrl}
-                        className="text-yellow-400 underline underline-offset-4 hover:text-yellow-300"
+                        className="underline underline-offset-4"
                     >
                         Try Another Way
                     </a>

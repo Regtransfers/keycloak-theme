@@ -10,7 +10,8 @@
 @source not "../../scripts";
 @source not "../../docs";
 
-@custom-variant dark (&:is(.dark *));
+/* Not inside .rt-house: the house-style sign-in page is always light (see .rt-house below). */
+@custom-variant dark (&:is(.dark *):not(.rt-house, .rt-house *));
 
 /* Responsive gap for OTP segmented input - scales from 8px on mobile to 32px on wide screens */
 @utility gap-otp {
@@ -203,18 +204,60 @@ h2, h3, h4, h5, h6 {
     border-color: #1b9a38 !important;
 }
 
-/* Links - exclude button-styled anchors */
+/* Links - exclude button-styled anchors. Colours come from --kc-link / --kc-link-hover, so the
+   white page body and the dark header and footer each set their own. */
 .kcFormOptionsClass a,
 a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*="inline-flex"]) {
-    color: #F5C100 !important;
-    border-bottom: 1px dotted #fff !important;
+    color: var(--kc-link, #F5C100) !important;
+    border-bottom: 1px dotted currentColor !important;
     text-decoration: none !important;
 }
 
 .kcFormOptionsClass a:hover,
 a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*="inline-flex"]):hover {
-    color: #fff !important;
+    color: var(--kc-link-hover, #fff) !important;
     border-bottom-style: solid !important;
+}
+
+/* =============================================
+   House-style page (Template.tsx): white body between the regtransfers.co.uk masthead and
+   footer. Always light, including on the -dark theme variant and with an OS dark preference,
+   so the shadcn tokens and --kc-* values are set back to light here.
+   ============================================= */
+.rt-house {
+    color-scheme: light;
+    --kc-text:           #212529;
+    --kc-text-muted:     #52525b;
+    --kc-input-bg:       #ffffff;
+    --kc-input-border:   #a1a1aa;
+    --kc-input-focus:    #0066b3;
+    --kc-link:           #0066b3;
+    --kc-link-hover:     #004a82;
+    --kc-error:          #c62828;
+    --background:        oklch(1 0 0);
+    --foreground:        #212529;
+    --card:              oklch(1 0 0);
+    --card-foreground:   #212529;
+    --popover:           oklch(1 0 0);
+    --popover-foreground: #212529;
+    --primary:           #00823b;
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary:         oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted:             oklch(0.97 0 0);
+    --muted-foreground:  #52525b;
+    --accent:            oklch(0.97 0 0);
+    --accent-foreground: #212529;
+    --destructive:       #c62828;
+    --border:            #e4e4e7;
+    --input:             #a1a1aa;
+    --ring:              #0066b3;
+}
+
+.rt-house .rt-site-header,
+.rt-house .rt-site-footer {
+    --kc-link:           #ffcc00;
+    --kc-link-hover:     #ffffff;
 }
 
 /* Error messages */

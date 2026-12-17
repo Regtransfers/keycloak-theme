@@ -23,7 +23,7 @@ export default function LogoutConfirm({ kcContext, i18n }: Props) {
             displayInfo={false}
         >
             <div className="flex flex-col gap-4">
-                <p className="text-sm text-white/80 leading-6">{msg("logoutConfirmHeader")}</p>
+                <p className="text-sm text-zinc-700 leading-6">{msg("logoutConfirmHeader")}</p>
 
                 <form action={url.logoutConfirmAction} method="post" className="mt-2">
                     <input type="hidden" name="session_code" value={logoutConfirm.code} />

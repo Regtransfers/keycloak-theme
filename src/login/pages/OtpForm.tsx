@@ -102,7 +102,7 @@ function OtpSegmentedInput({
                     onFocus={e => e.target.select()}
                     aria-invalid={hasError}
                     className={cn(
-                        "flex-1 min-w-0 h-11 text-center rounded-lg border text-base font-mono bg-transparent text-white transition-colors outline-none",
+                        "flex-1 min-w-0 h-11 text-center rounded-lg border text-base font-mono bg-transparent text-zinc-900 transition-colors outline-none",
                         "border-input focus:border-ring focus:ring-3 focus:ring-ring/50",
                         hasError && "border-destructive ring-3 ring-destructive/20"
                     )}
@@ -196,7 +196,7 @@ export default function OtpForm({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Verify code</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         {auth.attemptedUsername}
                     </h1>
                 </>
@@ -205,7 +205,7 @@ export default function OtpForm({ kcContext, i18n }: Props) {
             displayInfo={false}
         >
             <div className="flex flex-col gap-4">
-                <p className="text-sm text-white/80 leading-6">
+                <p className="text-sm text-zinc-700 leading-6">
                     A verification code has been sent to your email. Enter it below to continue.
                 </p>
 
@@ -248,7 +248,7 @@ export default function OtpForm({ kcContext, i18n }: Props) {
                         id="kc-resend"
                         size="lg"
                         variant="outline"
-                        className="flex-1 border-white/20 bg-white/8 text-white hover:bg-white/14 hover:text-white dark:border-white/20 dark:bg-white/8 dark:text-white dark:hover:bg-white/14"
+                        className="flex-1 border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50 hover:text-zinc-900"
                         disabled={resendCooldown > 0 || isSubmitting}
                         onClick={handleResend}
                     >
@@ -258,10 +258,10 @@ export default function OtpForm({ kcContext, i18n }: Props) {
                 </form>
             </div>
 
-            <div className="border-t border-white/20 pt-4 text-center">
+            <div className="border-t border-zinc-200 pt-4 text-center">
                 <a
                     href={url.loginRestartFlowUrl}
-                    className="text-sm text-white/70 underline underline-offset-4 hover:text-white"
+                    className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"
                 >
                     Back to sign in
                 </a>

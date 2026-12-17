@@ -32,7 +32,7 @@ export default function Register({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Join Regtransfers</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">Create an account by filling in the fields below</h1>
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">Create an account by filling in the fields below</h1>
                 </>
             }
             displayMessage={!hasVisibleFieldErrors}
@@ -158,7 +158,7 @@ export default function Register({ kcContext, i18n }: Props) {
                             href="https://www.regtransfers.review/company/privacy"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white/70 underline underline-offset-4 hover:text-white"
+                            className="text-zinc-600 underline underline-offset-4 hover:text-zinc-900"
                         >
                             Privacy policy
                         </a>
@@ -175,10 +175,10 @@ export default function Register({ kcContext, i18n }: Props) {
                     {msgStr("doRegister")}
                 </Button>
 
-                <div className="border-t border-white/20 pt-4">
-                    <p className="text-center text-sm text-white/70">
+                <div className="border-t border-zinc-200 pt-4">
+                    <p className="text-center text-sm text-zinc-600">
                         Already with Regtransfers?{" "}
-                        <a href={url.loginUrl} className="underline underline-offset-4 text-white">
+                        <a href={url.loginUrl} className="underline underline-offset-4 text-zinc-900">
                             {msg("doLogIn")}
                         </a>
                     </p>

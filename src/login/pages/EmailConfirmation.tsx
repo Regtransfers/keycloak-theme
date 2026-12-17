@@ -22,17 +22,17 @@ export default function EmailConfirmation({ kcContext, i18n }: Props) {
             displayInfo={false}
         >
             {magicLinkContinuation.sameBrowser ? (
-                <div className="flex flex-col gap-3 text-sm text-white/80 leading-6">
+                <div className="flex flex-col gap-3 text-sm text-zinc-700 leading-6">
                     <p>{msg("magicLinkSuccessfulLogin")}</p>
                     <a
                         href={magicLinkContinuation.url}
-                        className="text-white underline underline-offset-4 hover:text-white/90"
+                        className="text-zinc-900 underline underline-offset-4 hover:text-zinc-900"
                     >
                         {msg("loginPage")}
                     </a>
                 </div>
             ) : (
-                <p className="text-sm text-white/80 leading-6">{msg("magicLinkSuccessfulLogin")}</p>
+                <p className="text-sm text-zinc-700 leading-6">{msg("magicLinkSuccessfulLogin")}</p>
             )}
         </Template>
     );

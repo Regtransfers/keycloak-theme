@@ -70,7 +70,7 @@ export default function Info({ kcContext, i18n }: Props) {
         >
             <div className="flex flex-col gap-4">
                 <p
-                    className="text-sm text-white/80 leading-6"
+                    className="text-sm text-zinc-700 leading-6"
                     dangerouslySetInnerHTML={{
                         __html: kcSanitize(summaryWithRequiredActions)
                     }}
@@ -92,7 +92,7 @@ export default function Info({ kcContext, i18n }: Props) {
                         <div className="text-left">
                             <a
                                 href={cta.href}
-                                className="text-sm text-[#f5c100] underline underline-offset-4 hover:text-[#ffd84a]"
+                                className="text-sm underline underline-offset-4"
                             >
                                 {cta.label}
                             </a>
@@ -100,10 +100,10 @@ export default function Info({ kcContext, i18n }: Props) {
                     ))}
 
                 {showVerifiedHomepageLink && (
-                    <div className="border-t border-white/20 pt-4 text-center">
+                    <div className="border-t border-zinc-200 pt-4 text-center">
                         <a
                             href="https://www.regtransfers.co.uk"
-                            className="text-sm text-white/70 underline underline-offset-4 hover:text-white"
+                            className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"
                         >
                             Go to Regtransfers home
                         </a>
