@@ -34,12 +34,12 @@ export default function FederatedIdentityConfirmLink({ kcContext, i18n }: Props)
                         name="submitAction"
                         value="Review profile"
                         size="lg"
-                        className="w-full border border-white/30 bg-white/10 hover:bg-white/20 text-white"
+                        className="w-full border border-border bg-white hover:bg-zinc-50 text-zinc-900"
                     >
                         {msgStr("doReviewProfile")}
                     </Button>
 
-                    <div className="h-px bg-white/20 my-3" />
+                    <div className="h-px bg-border my-3" />
 
                     {/* Add to existing account button */}
                     <Button

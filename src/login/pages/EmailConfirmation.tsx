@@ -26,7 +26,7 @@ export default function EmailConfirmation({ kcContext, i18n }: Props) {
                     <p>{msg("magicLinkSuccessfulLogin")}</p>
                     <a
                         href={magicLinkContinuation.url}
-                        className="text-zinc-900 underline underline-offset-4 hover:text-zinc-900"
+                        className="self-start"
                     >
                         {msg("loginPage")}
                     </a>

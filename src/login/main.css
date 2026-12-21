@@ -10,8 +10,9 @@
 @source not "../../scripts";
 @source not "../../docs";
 
-/* Not inside .rt-house: the house-style sign-in page is always light (see .rt-house below). */
-@custom-variant dark (&:is(.dark *):not(.rt-house, .rt-house *));
+/* There is no dark theme: nothing adds .dark. Without this line Tailwind would apply dark: classes
+   (which shadcn components come with) from the visitor's own dark-mode setting. */
+@custom-variant dark (&:is(.dark *));
 
 /* Responsive gap for OTP segmented input - scales from 8px on mobile to 32px on wide screens */
 @utility gap-otp {
@@ -24,52 +25,52 @@
 }
 
 /* =============================================
-    Keycloak Theme - Dark / Light mode styles
-   Uses CSS custom properties so both
-   prefers-color-scheme and theme-variant class
-   switching work from the same ruleset.
+   Palette. One light palette for every page and both theme names, whatever the visitor's own
+   dark-mode setting. The form panel, fields and corners are those of the form on
+   regtransfers.co.uk/company/contact-us.
    ============================================= */
-
-/* --- Light palette (default) --- */
 :root {
-    --kc-bg:             #f4f4f5;
-    --kc-card-bg:        #ffffff;
-    --kc-card-border:    #e4e4e7;
-    --kc-card-shadow:    0 2px 12px rgba(0, 0, 0, 0.08);
-    --kc-text:           #18181b;
-    --kc-text-muted:     #71717a;
+    color-scheme: light;
+    --kc-bg:             #ffffff;
+    --kc-card-bg:        #f1f1f1;
+    --kc-card-border:    #cccccc;
+    --kc-card-shadow:    none;
+    --kc-text:           #212529;
+    --kc-text-muted:     #52525b;
     --kc-input-bg:       #ffffff;
-    --kc-input-border:   #a1a1aa;
-    --kc-input-focus:    #1a3060;
+    --kc-input-border:   #ced4da;
+    --kc-input-focus:    #0066b3;
     --kc-btn-bg:         #00823b;
     --kc-btn-hover:      #006830;
     --kc-btn-text:       #ffffff;
-    --kc-link:           #1a3060;
-    --kc-error:          #ff5e63;
-    --background:             oklch(1 0 0);
-    --foreground:             oklch(0.145 0 0);
-    --card:             oklch(1 0 0);
-    --card-foreground:             oklch(0.145 0 0);
-    --popover:             oklch(1 0 0);
-    --popover-foreground:             oklch(0.145 0 0);
-    --primary:             #00823b;
-    --primary-foreground:             oklch(0.985 0 0);
-    --secondary:             oklch(0.97 0 0);
-    --secondary-foreground:             oklch(0.205 0 0);
+    --kc-link:           #0066b3;
+    --kc-link-hover:     #004a82;
+    --kc-error:          #c62828;
+    --background:        #ffffff;
+    --foreground:        #212529;
+    --card:              #f1f1f1;
+    --card-foreground:   #212529;
+    --popover:           #ffffff;
+    --popover-foreground: #212529;
+    --primary:           #00823b;
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary:         oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
     --muted:             oklch(0.97 0 0);
-    --muted-foreground:             oklch(0.556 0 0);
-    --accent:             oklch(0.831 0.185 88);
-    --accent-foreground:             oklch(0.283 0.093 263);
-    --destructive:             #ff5e63;
-    --border:             oklch(0.922 0 0);
-    --input:             oklch(0.922 0 0);
-    --ring:             oklch(0.283 0.093 263);
+    --muted-foreground:  #52525b;
+    --accent:            oklch(0.97 0 0);
+    --accent-foreground: #212529;
+    --destructive:       #c62828;
+    --border:            #cccccc;
+    --input:             #ced4da;
+    --ring:              #0066b3;
+    /* Fields and buttons. The form panel itself is square. */
+    --radius:            4.8px;
     --chart-1:             oklch(0.87 0 0);
     --chart-2:             oklch(0.556 0 0);
     --chart-3:             oklch(0.439 0 0);
     --chart-4:             oklch(0.371 0 0);
     --chart-5:             oklch(0.269 0 0);
-    --radius:             0.5rem;
     --sidebar:             oklch(0.985 0 0);
     --sidebar-foreground:             oklch(0.145 0 0);
     --sidebar-primary:             oklch(0.283 0.093 263);
@@ -78,49 +79,6 @@
     --sidebar-accent-foreground:             oklch(0.205 0 0);
     --sidebar-border:             oklch(0.922 0 0);
     --sidebar-ring:             oklch(0.283 0.093 263);
-}
-
-/* --- Dark palette - OS-level preference --- */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --kc-bg:             #080e1c;
-        --kc-card-bg:        #0f1a2e;
-        --kc-card-border:    #1e2d4a;
-        --kc-card-shadow:    0 2px 24px rgba(0, 0, 0, 0.5);
-        --kc-text:           #fafafa;
-        --kc-text-muted:     #a1a1aa;
-        --kc-input-bg:       #0f1a2e;
-        --kc-input-border:   #1e2d4a;
-        --kc-input-focus:    #F5C100;
-        --kc-btn-bg:         #00823b;
-        --kc-btn-hover:      #006830;
-        --kc-btn-text:       #ffffff;
-        --primary:           #00823b;
-        --primary-foreground: oklch(0.985 0 0);
-        --kc-link:           #F5C100;
-        --kc-error:          #ff5e63;
-    }
-}
-
-/* --- Dark palette - explicit theme variant (-dark suffix) --- */
-/* Applied when the Keycloak admin selects the "-dark" theme variant */
-body.theme-dark {
-    --kc-bg:             #080e1c;
-    --kc-card-bg:        #0f1a2e;
-    --kc-card-border:    #1e2d4a;
-    --kc-card-shadow:    0 2px 24px rgba(0, 0, 0, 0.5);
-    --kc-text:           #fafafa;
-    --kc-text-muted:     #a1a1aa;
-    --kc-input-bg:       #0f1a2e;
-    --kc-input-border:   #1e2d4a;
-    --kc-input-focus:    #F5C100;
-    --kc-btn-bg:         #00823b;
-    --kc-btn-hover:      #006830;
-    --kc-btn-text:       #ffffff;
-    --primary:           #00823b;
-    --primary-foreground: oklch(0.985 0 0);
-    --kc-link:           #F5C100;
-    --kc-error:          #ff5e63;
 }
 
 /* =============================================
@@ -209,7 +167,7 @@ h2, h3, h4, h5, h6 {
 .kcFormOptionsClass a,
 a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*="inline-flex"]) {
     color: var(--kc-link, #F5C100) !important;
-    border-bottom: 1px dotted currentColor !important;
+    border-bottom: 1px dotted var(--kc-link-underline, currentColor) !important;
     text-decoration: none !important;
 }
 
@@ -219,45 +177,12 @@ a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*
     border-bottom-style: solid !important;
 }
 
-/* =============================================
-   House-style page (Template.tsx): white body between the regtransfers.co.uk masthead and
-   footer. Always light, including on the -dark theme variant and with an OS dark preference,
-   so the shadcn tokens and --kc-* values are set back to light here.
-   ============================================= */
-.rt-house {
-    color-scheme: light;
-    --kc-text:           #212529;
-    --kc-text-muted:     #52525b;
-    --kc-input-bg:       #ffffff;
-    --kc-input-border:   #a1a1aa;
-    --kc-input-focus:    #0066b3;
-    --kc-link:           #0066b3;
-    --kc-link-hover:     #004a82;
-    --kc-error:          #c62828;
-    --background:        oklch(1 0 0);
-    --foreground:        #212529;
-    --card:              oklch(1 0 0);
-    --card-foreground:   #212529;
-    --popover:           oklch(1 0 0);
-    --popover-foreground: #212529;
-    --primary:           #00823b;
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary:         oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted:             oklch(0.97 0 0);
-    --muted-foreground:  #52525b;
-    --accent:            oklch(0.97 0 0);
-    --accent-foreground: #212529;
-    --destructive:       #c62828;
-    --border:            #e4e4e7;
-    --input:             #a1a1aa;
-    --ring:              #0066b3;
-}
-
-.rt-house .rt-site-header,
-.rt-house .rt-site-footer {
-    --kc-link:           #ffcc00;
+/* Links on the dark header and footer */
+.rt-site-header,
+.rt-site-footer {
+    --kc-link:           #ffff00;
     --kc-link-hover:     #ffffff;
+    --kc-link-underline: #ffffff;
 }
 
 /* Error messages */
@@ -270,6 +195,158 @@ a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*
 .kcFormOptionsClass,
 .kcInfoAreaClass {
     color: var(--kc-text-muted) !important;
+}
+
+/* =============================================
+   Keycloak screens with no page of their own here (terms, passkeys, recovery codes, ...): the
+   default Keycloakify content, given the same fields and buttons as the other pages. Preview them
+   under "login/default pages" in Storybook.
+   ============================================= */
+.kcButtonClass,
+.kcSelectAuthListItemClass,
+.kcFormSocialAccountListButtonClass,
+.kcFormPasswordVisibilityButtonClass,
+.kcRecoveryCodesActions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36.5px; /* the site's buttons ("Read now" on the home page) */
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: #ffffff;
+    color: var(--kc-text);
+    font-size: 15px;
+    line-height: 22.5px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.kcButtonClass:hover,
+.kcSelectAuthListItemClass:hover,
+.kcFormSocialAccountListButtonClass:hover,
+.kcFormPasswordVisibilityButtonClass:hover,
+.kcRecoveryCodesActions button:hover {
+    background-color: #fafafa;
+}
+
+.kcButtonClass {
+    width: 100%;
+    margin-top: 0.75rem;
+    margin-left: 0 !important; /* "Delete account" sets an inline margin */
+}
+
+.kcInputClass,
+.kcTextareaClass {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--kc-input-border);
+    border-radius: var(--radius);
+    background-color: var(--kc-input-bg);
+    font-size: 0.875rem;
+}
+
+.kcLabelClass {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.kcFormGroupClass {
+    margin-bottom: 0.75rem;
+}
+
+.kcFormGroupClass > hr {
+    display: none;
+}
+
+.kcInputGroup {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Keycloak's icon font is not loaded, so show the button's own label ("Show password"). */
+.kcFormPasswordVisibilityButtonClass {
+    flex-shrink: 0;
+}
+
+.kcFormPasswordVisibilityButtonClass::after {
+    content: attr(aria-label);
+}
+
+.kcSelectAuthListClass,
+.kcFormSocialAccountListClass {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.kcSelectAuthListItemClass {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.kcSelectAuthListItemDescriptionClass {
+    color: var(--kc-text-muted);
+    font-weight: 400;
+}
+
+.kcFormSocialAccountListButtonClass {
+    width: 100%;
+}
+
+.kcRecoveryCodesList {
+    margin: 1rem 0;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    background-color: #ffffff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.kcRecoveryCodesActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.kcFormOptionsClass input,
+.kcLoginOTPListInputClass {
+    margin-right: 0.5rem;
+}
+
+.kcLoginOTPListInputClass {
+    float: left;
+    clear: left;
+    margin-top: 0.75rem;
+}
+
+.kcLoginOTPListClass {
+    display: block;
+    padding: 0.5rem 0;
+}
+
+[data-slot="card-content"] :is(h2, h3, h4) {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+#kc-oauth ul,
+#kc-delete-text + form,
+form:has(> #kc-form-buttons) > ul {
+    margin: 0.5rem 0;
+}
+
+#kc-oauth ul,
+form:has(> #kc-form-buttons) > ul {
+    padding-left: 1.25rem;
+    list-style: disc;
 }
 
 /* =============================================
@@ -296,7 +373,7 @@ a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*
     background-color: var(--kc-input-bg) !important;
     border: 1px solid var(--kc-input-border) !important;
     color: var(--kc-text) !important;
-    border-radius: 8px;
+    border-radius: var(--radius);
     min-height: 42px;
 }
 
@@ -320,13 +397,13 @@ a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*
     line-height: 2.8rem;
     text-align: center;
     letter-spacing: var(--otp-gap);
-    color: #ffffff !important;
-    caret-color: #ffffff;
+    color: var(--kc-text) !important;
+    caret-color: var(--kc-text);
     background-color: transparent !important;
     background-image: repeating-linear-gradient(
         to right,
-        color-mix(in srgb, var(--kc-input-bg) 70%, #1d2b4f) 0,
-        color-mix(in srgb, var(--kc-input-bg) 70%, #1d2b4f) var(--otp-box-size),
+        var(--kc-input-bg) 0,
+        var(--kc-input-bg) var(--otp-box-size),
         transparent var(--otp-box-size),
         transparent calc(var(--otp-box-size) + var(--otp-gap))
     );
@@ -356,7 +433,7 @@ a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*
     background-color: var(--kc-btn-bg) !important;
     border: 1px solid #1b9a38 !important;
     color: var(--kc-btn-text) !important;
-    border-radius: 8px;
+    border-radius: var(--radius);
 }
 
 #kc-submit:hover,
@@ -382,7 +459,7 @@ a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*
 }
 
 #kc-user-switch-form button {
-    border-radius: 8px;
+    border-radius: var(--radius);
     min-height: 42px;
 }
 
@@ -411,7 +488,7 @@ a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*
 
 #kc-content form button,
 #kc-content form input[type="submit"] {
-    border-radius: 8px;
+    border-radius: var(--radius);
     min-height: 42px;
 }
 
@@ -456,59 +533,6 @@ a:not([class*="rounded"]):not([class*="border"]):not([class*="bg-"]):not([class*
     --radius-2xl:             calc(var(--radius) * 1.8);
     --radius-3xl:             calc(var(--radius) * 2.2);
     --radius-4xl:             calc(var(--radius) * 2.6);
-}
-
-.dark {
-    --background:             oklch(0.15 0.05 263);
-    --foreground:             oklch(0.985 0 0);
-    --card:             oklch(0.195 0.055 263);
-    --card-foreground:             oklch(0.985 0 0);
-    --popover:             oklch(0.195 0.055 263);
-    --popover-foreground:             oklch(0.985 0 0);
-    --primary:             oklch(0.831 0.185 88);
-    --primary-foreground:             oklch(0.283 0.093 263);
-    --secondary:             oklch(0.22 0.05 263);
-    --secondary-foreground:             oklch(0.985 0 0);
-    --muted:             oklch(0.22 0.05 263);
-    --muted-foreground:             oklch(0.708 0 0);
-    --accent:             oklch(0.831 0.185 88);
-    --accent-foreground:             oklch(0.283 0.093 263);
-    --destructive:             oklch(0.704 0.191 22.216);
-    --border:             oklch(1 0 0 / 10%);
-    --input:             oklch(1 0 0 / 12%);
-    --ring:             oklch(0.831 0.185 88);
-    --chart-1:             oklch(0.87 0 0);
-    --chart-2:             oklch(0.556 0 0);
-    --chart-3:             oklch(0.439 0 0);
-    --chart-4:             oklch(0.371 0 0);
-    --chart-5:             oklch(0.269 0 0);
-    --sidebar:             oklch(0.195 0.055 263);
-    --sidebar-foreground:             oklch(0.985 0 0);
-    --sidebar-primary:             oklch(0.831 0.185 88);
-    --sidebar-primary-foreground:             oklch(0.283 0.093 263);
-    --sidebar-accent:             oklch(0.22 0.05 263);
-    --sidebar-accent-foreground:             oklch(0.985 0 0);
-    --sidebar-border:             oklch(1 0 0 / 10%);
-    --sidebar-ring:             oklch(0.831 0.185 88);
-}
-
-/* =============================================
-   Animated Background - Figma-style
-   Subtle floating yellow and white orbs
-   ============================================= */
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0px) translateX(0px);
-    }
-    25% {
-        transform: translateY(-60px) translateX(40px);
-    }
-    50% {
-        transform: translateY(-80px) translateX(-50px);
-    }
-    75% {
-        transform: translateY(-40px) translateX(60px);
-    }
 }
 
 @layer base {

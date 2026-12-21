@@ -49,7 +49,7 @@ export default function LoginIdpLinkEmail({ kcContext, i18n }: Props) {
                 </div>
 
                 {/* Try Another Way link */}
-                <div className="border-t border-zinc-200 pt-4 text-center">
+                <div className="border-t border-border pt-4 text-center">
                     <a
                         href={url.loginRestartFlowUrl}
                         className="underline underline-offset-4"

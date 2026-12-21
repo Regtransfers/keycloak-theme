@@ -157,7 +157,7 @@ export default function LoginVerifyEmail({ kcContext, i18n }: Props) {
                     An email with instructions has been sent to your inbox. Unable to find the email? Check your spam/junk folder. If you still can&apos;t find it, click the button below.
                 </p>
 
-                <p className="text-sm text-zinc-500 leading-6" aria-live="polite">
+                <p className="text-sm text-zinc-600 leading-6" aria-live="polite">
                     Waiting for you to verify your email - this page updates automatically.
                 </p>
 
@@ -176,7 +176,7 @@ export default function LoginVerifyEmail({ kcContext, i18n }: Props) {
                 </div>
 
                 {signInUrl ? (
-                    <div className="border-t border-zinc-200 pt-4 text-center">
+                    <div className="border-t border-border pt-4 text-center">
                         <a
                             href={signInUrl}
                             className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"

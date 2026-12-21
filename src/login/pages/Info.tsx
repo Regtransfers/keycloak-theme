@@ -100,7 +100,7 @@ export default function Info({ kcContext, i18n }: Props) {
                     ))}
 
                 {showVerifiedHomepageLink && (
-                    <div className="border-t border-zinc-200 pt-4 text-center">
+                    <div className="border-t border-border pt-4 text-center">
                         <a
                             href="https://www.regtransfers.co.uk"
                             className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"

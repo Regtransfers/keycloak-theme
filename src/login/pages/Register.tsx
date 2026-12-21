@@ -147,7 +147,7 @@ export default function Register({ kcContext, i18n }: Props) {
                             value="true"
                             checked={marketingConsent}
                             onChange={(e) => setMarketingConsent(e.target.checked)}
-                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-primary"
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-input text-primary"
                         />
                         <Label htmlFor="marketingConsent" className="font-normal cursor-pointer leading-snug">
                             Please send me special offers, discounts and number plates that may be relevant to me. I understand I can unsubscribe at any time.
@@ -175,7 +175,7 @@ export default function Register({ kcContext, i18n }: Props) {
                     {msgStr("doRegister")}
                 </Button>
 
-                <div className="border-t border-zinc-200 pt-4">
+                <div className="border-t border-border pt-4">
                     <p className="text-center text-sm text-zinc-600">
                         Already with Regtransfers?{" "}
                         <a href={url.loginUrl} className="underline underline-offset-4 text-zinc-900">

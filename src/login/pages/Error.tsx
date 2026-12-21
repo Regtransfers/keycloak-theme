@@ -55,7 +55,7 @@ export default function Error({ kcContext, i18n }: Props) {
             >
                 <p className="text-sm text-zinc-700 leading-6">Taking you back to sign in.</p>
 
-                <div className="border-t border-zinc-200 pt-4 text-center mt-6">
+                <div className="border-t border-border pt-4 text-center mt-6">
                     <a href={restartUrl} className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900">
                         Continue
                     </a>
@@ -78,7 +78,7 @@ export default function Error({ kcContext, i18n }: Props) {
                 <p className="text-sm text-destructive leading-6 mt-3">{kcContext.message.summary}</p>
             )}
 
-            <div className="border-t border-zinc-200 pt-4 text-center mt-6">
+            <div className="border-t border-border pt-4 text-center mt-6">
                 <a
                     href={returnUrl}
                     className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"

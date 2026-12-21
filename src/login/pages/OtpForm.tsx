@@ -102,7 +102,7 @@ function OtpSegmentedInput({
                     onFocus={e => e.target.select()}
                     aria-invalid={hasError}
                     className={cn(
-                        "flex-1 min-w-0 h-11 text-center rounded-lg border text-base font-mono bg-transparent text-zinc-900 transition-colors outline-none",
+                        "flex-1 min-w-0 h-11 text-center rounded-lg border text-base font-mono bg-white text-zinc-900 transition-colors outline-none",
                         "border-input focus:border-ring focus:ring-3 focus:ring-ring/50",
                         hasError && "border-destructive ring-3 ring-destructive/20"
                     )}
@@ -258,7 +258,7 @@ export default function OtpForm({ kcContext, i18n }: Props) {
                 </form>
             </div>
 
-            <div className="border-t border-zinc-200 pt-4 text-center">
+            <div className="border-t border-border pt-4 text-center">
                 <a
                     href={url.loginRestartFlowUrl}
                     className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"

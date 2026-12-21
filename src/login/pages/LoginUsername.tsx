@@ -37,7 +37,7 @@ export default function LoginUsername({ kcContext, i18n }: Props) {
                         href={p.loginUrl}
                         className={cn(
                             buttonVariants({ variant: "outline", size: "lg" }),
-                            "w-full text-foreground dark:text-foreground gap-2"
+                            "w-full text-foreground gap-2"
                         )}
                     >
                         <ProviderIcon providerId={p.providerId} />

@@ -546,12 +546,13 @@ test("another page (error.ftl, unknown client) starts and carries the loader", a
     expect(fetched.status, "error page status (request context)").toBe(status);
 });
 
-test("the dark realm renders the dark variant", async ({ page, request }) => {
+test("a realm set to the -dark theme name gets the same light page", async ({ page, request }) => {
     const assets = logThemeAssetRequests(page);
     const response = await page.goto(authPath("e2e-dark"));
     expect(response?.status(), "sign-in page status").toBe(200);
     await expectSignInPage(page);
-    await expect(page.locator("body")).toHaveClass(/(^|\s)dark(\s|$)/);
+    await expect(page.locator("body")).not.toHaveClass(/(^|\s)dark(\s|$)/);
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 
     expect(assets.length, "theme file requests").toBeGreaterThan(0);
     for (const asset of assets) {

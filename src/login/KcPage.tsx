@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy } from "react";
 import type { ClassKey } from "keycloakify/login";
 import type { KcContext } from "./KcContext";
 import { useI18n } from "./i18n";
@@ -37,14 +37,6 @@ export default function KcPage(props: { kcContext: KcContext }) {
     const { kcContext } = props;
 
     const { i18n } = useI18n({ kcContext });
-
-    useEffect(() => {
-        if (kcContext.themeName.endsWith("-dark")) {
-            document.body.classList.add("theme-dark", "dark");
-        } else {
-            document.body.classList.remove("theme-dark", "dark");
-        }
-    }, [kcContext.themeName]);
 
     return (
         <Suspense>

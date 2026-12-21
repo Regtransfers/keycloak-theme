@@ -75,10 +75,8 @@ export default function ViewEmailContinuation({ kcContext, i18n }: Props) {
         >
             <div className="flex flex-col gap-4">
                 <p className="text-sm text-zinc-700 leading-6">{msg("magicLinkContinuationConfirmation")}</p>
-                <a
-                    href={url.loginRestartFlowUrl}
-                    className="text-center text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"
-                >
+                {/* self-center so the link (and its underline) is only as wide as its text */}
+                <a href={url.loginRestartFlowUrl} className="self-center text-sm">
                     Try another way
                 </a>
             </div>

@@ -75,7 +75,7 @@ export default function UpdateEmail({ kcContext, i18n }: Props) {
                         value="on"
                         checked={logoutOtherSessions}
                         onChange={(event) => setLogoutOtherSessions(event.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-primary"
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-input text-primary"
                     />
                     <Label htmlFor="logout-sessions" className="font-normal cursor-pointer leading-snug">
                         {msg("logoutOtherSessions")}

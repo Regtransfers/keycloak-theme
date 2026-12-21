@@ -37,7 +37,7 @@ export default function Login({ kcContext, i18n }: Props) {
                         href={p.loginUrl}
                         className={cn(
                             buttonVariants({ variant: "outline", size: "lg" }),
-                            "w-full text-foreground dark:text-foreground gap-2"
+                            "w-full text-foreground gap-2"
                         )}
                     >
                         <ProviderIcon providerId={p.providerId} />
@@ -155,7 +155,7 @@ export default function Login({ kcContext, i18n }: Props) {
                             id="authenticateWebAuthnButton"
                             className={cn(
                                 buttonVariants({ variant: "outline", size: "lg" }),
-                                "w-full text-foreground dark:text-foreground gap-2"
+                                "w-full text-foreground gap-2"
                             )}
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4">

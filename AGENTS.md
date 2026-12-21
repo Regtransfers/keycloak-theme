@@ -18,7 +18,7 @@ Deploys into the Keycloak instance (flux: `infrastructure/base/controllers/keycl
 - React `^18.2.0`, Vite `^5`, Tailwind v4 (`@tailwindcss/vite`), shadcn, Storybook 8
 - TypeScript `^5.2`, Node `^18 || >=20`
 - Themes (from `vite.config.ts`): `["keycloak-theme", "keycloak-theme-dark"]`
-  (light default + dark variant). `accountThemeImplementation: "none"`.
+  (same light look; the `-dark` name is kept only for realms still set to it). `accountThemeImplementation: "none"`.
 
 ## Build / Dev
 

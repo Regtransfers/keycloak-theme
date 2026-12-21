@@ -25,7 +25,7 @@ export default function LoginPageExpired({ kcContext, i18n }: Props) {
                     Your sign-in page has expired. Please return to sign in and try again.
                 </p>
 
-                <div className="border-t border-zinc-200 pt-4 text-center">
+                <div className="border-t border-border pt-4 text-center">
                     <a
                         href={url.loginRestartFlowUrl}
                         className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"
