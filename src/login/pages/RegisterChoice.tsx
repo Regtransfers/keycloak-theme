@@ -23,7 +23,7 @@ export default function RegisterChoice({ kcContext, i18n, googleLoginUrl = "#" }
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Join Regtransfers</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">Create an account with one of the easy options below</h1>
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">Create an account with one of the easy options below</h1>
                 </>
             }
             displayMessage={false}
@@ -35,7 +35,7 @@ export default function RegisterChoice({ kcContext, i18n, googleLoginUrl = "#" }
                     href={url.registrationAction}
                     className={cn(
                         buttonVariants({ variant: "outline", size: "lg" }),
-                        "w-full text-foreground dark:text-foreground gap-2"
+                        "w-full text-foreground gap-2"
                     )}
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4">
@@ -50,7 +50,7 @@ export default function RegisterChoice({ kcContext, i18n, googleLoginUrl = "#" }
                     href={googleLoginUrl}
                     className={cn(
                         buttonVariants({ variant: "outline", size: "lg" }),
-                        "w-full text-foreground dark:text-foreground gap-2"
+                        "w-full text-foreground gap-2"
                     )}
                 >
                     <ProviderIcon providerId="google" />

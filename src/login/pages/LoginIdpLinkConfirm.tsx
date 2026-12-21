@@ -22,7 +22,7 @@ export default function LoginIdpLinkConfirm({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Confirm your sign-in</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         We found an existing account. Choose how to continue.
                     </h1>
                 </>
@@ -36,11 +36,11 @@ export default function LoginIdpLinkConfirm({ kcContext, i18n }: Props) {
                     id="updateProfile"
                     value="updateProfile"
                     size="lg"
-                    className="w-full border border-white/30 bg-white/10 hover:bg-white/20 text-white"
+                    className="w-full border border-zinc-300 bg-white hover:bg-zinc-50 text-zinc-900"
                 >
                     {msg("confirmLinkIdpReviewProfile")}
                 </Button>
-                <div className="h-px bg-white/20 my-3" />
+                <div className="h-px bg-zinc-200 my-3" />
                 <Button
                     type="submit"
                     name="submitAction"

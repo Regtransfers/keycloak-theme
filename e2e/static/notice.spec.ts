@@ -117,7 +117,7 @@ test("only the stylesheet fails: the page starts, the retried stylesheet applies
     ]);
 });
 
-test.describe("with a dark colour scheme, so the stylesheet's own colours are light text on dark", () => {
+test.describe("with a dark colour scheme, which the stylesheet ignores: there is no dark theme", () => {
     test.use({ colorScheme: "dark" });
 
     test("only the script fails, for good: the notice is legible on top of the real stylesheet", async ({ page, sim }) => {
@@ -128,13 +128,13 @@ test.describe("with a dark colour scheme, so the stylesheet's own colours are li
         await expect(notice(page)).toBeVisible({ timeout: 16_000 });
         await expectNoticeLegible(page);
 
-        // The stylesheet is in effect (dark body, light text), so the notice's colours had to
+        // The stylesheet is in effect (its own light colours and font), so the notice's colours had to
         // beat it rather than fall back on browser defaults.
         const body = await page.evaluate(() => {
             const computed = getComputedStyle(document.body);
             return { color: computed.color, background: computed.backgroundColor, font: computed.fontFamily };
         });
-        expect(body).toEqual({ color: "rgb(250, 250, 250)", background: "rgb(8, 14, 28)", font: expect.stringMatching(/^"?Arimo/) });
+        expect(body).toEqual({ color: "rgb(33, 37, 41)", background: "rgb(255, 255, 255)", font: expect.stringMatching(/^"?Arimo/) });
         expect((await sim.entries(isRetry("css"))), "stylesheet retries").toEqual([]);
     });
 });

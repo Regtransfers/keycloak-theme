@@ -129,10 +129,10 @@ export default function LoginVerifyEmail({ kcContext, i18n }: Props) {
                             <path d="M20 6 9 17l-5-5" />
                         </svg>
                     </div>
-                    <p className="text-base text-white leading-6">
+                    <p className="text-base text-zinc-900 leading-6">
                         Your email address has been verified.
                     </p>
-                    <p className="text-sm text-white/70 leading-6">
+                    <p className="text-sm text-zinc-600 leading-6">
                         It is safe to close this window.
                     </p>
                 </div>
@@ -149,15 +149,15 @@ export default function LoginVerifyEmail({ kcContext, i18n }: Props) {
             displayInfo={false}
         >
             <div className="flex flex-col gap-4">
-                <p className="text-sm text-white/80 leading-6">
+                <p className="text-sm text-zinc-700 leading-6">
                     You need to verify your email address to activate your account.
                 </p>
 
-                <p className="text-sm text-white/80 leading-6">
+                <p className="text-sm text-zinc-700 leading-6">
                     An email with instructions has been sent to your inbox. Unable to find the email? Check your spam/junk folder. If you still can&apos;t find it, click the button below.
                 </p>
 
-                <p className="text-sm text-white/60 leading-6" aria-live="polite">
+                <p className="text-sm text-zinc-600 leading-6" aria-live="polite">
                     Waiting for you to verify your email - this page updates automatically.
                 </p>
 
@@ -176,10 +176,10 @@ export default function LoginVerifyEmail({ kcContext, i18n }: Props) {
                 </div>
 
                 {signInUrl ? (
-                    <div className="border-t border-white/20 pt-4 text-center">
+                    <div className="border-t border-border pt-4 text-center">
                         <a
                             href={signInUrl}
-                            className="text-sm text-white/70 underline underline-offset-4 hover:text-white"
+                            className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"
                         >
                             Back to sign in
                         </a>

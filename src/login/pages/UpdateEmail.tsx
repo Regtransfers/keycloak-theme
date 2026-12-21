@@ -33,7 +33,7 @@ export default function UpdateEmail({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Update your email</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         Confirm your new email address to continue
                     </h1>
                 </>
@@ -75,7 +75,7 @@ export default function UpdateEmail({ kcContext, i18n }: Props) {
                         value="on"
                         checked={logoutOtherSessions}
                         onChange={(event) => setLogoutOtherSessions(event.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-primary"
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-input text-primary"
                     />
                     <Label htmlFor="logout-sessions" className="font-normal cursor-pointer leading-snug">
                         {msg("logoutOtherSessions")}
@@ -99,7 +99,7 @@ export default function UpdateEmail({ kcContext, i18n }: Props) {
                         value="true"
                         variant="outline"
                         size="lg"
-                        className="w-full mb-3 border-white/30 text-white hover:bg-white/10"
+                        className="w-full mb-3 border-zinc-300 text-zinc-900 hover:bg-zinc-50"
                     >
                         {msg("doCancel")}
                     </Button>

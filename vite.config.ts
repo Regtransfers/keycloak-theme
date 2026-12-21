@@ -162,7 +162,8 @@ export default defineConfig({
 
 
             },
-            // Register two theme variants: light (default) and dark.
+            // Two theme names, one look: there is no dark theme. "keycloak-theme-dark" is kept so that a
+            // realm still set to it does not lose its sign-in page.
             // In the Keycloak admin console, Realm Settings → Themes,
             // you can select either "keycloak-theme" or "keycloak-theme-dark".
             themeName: ["keycloak-theme", "keycloak-theme-dark"]

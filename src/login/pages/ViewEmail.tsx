@@ -37,7 +37,7 @@ export default function ViewEmail({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Check your email</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         We sent a secure sign-in link to {attemptedUsername}
                     </h1>
                 </>
@@ -46,7 +46,7 @@ export default function ViewEmail({ kcContext, i18n }: Props) {
             displayInfo={false}
         >
             <div className="flex flex-col gap-4">
-                <p className="text-sm text-white/80 leading-6">
+                <p className="text-sm text-zinc-700 leading-6">
                     Check your email, and click on the link to log in!
                 </p>
 

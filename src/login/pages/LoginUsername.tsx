@@ -37,7 +37,7 @@ export default function LoginUsername({ kcContext, i18n }: Props) {
                         href={p.loginUrl}
                         className={cn(
                             buttonVariants({ variant: "outline", size: "lg" }),
-                            "w-full text-foreground dark:text-foreground gap-2"
+                            "w-full text-foreground gap-2"
                         )}
                     >
                         <ProviderIcon providerId={p.providerId} />
@@ -54,7 +54,7 @@ export default function LoginUsername({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Welcome</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         Sign in with your email
                     </h1>
                 </>

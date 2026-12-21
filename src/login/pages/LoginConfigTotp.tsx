@@ -28,7 +28,7 @@ export default function LoginConfigTotp({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Set up authenticator</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         Scan the QR code with your authenticator app, then enter the code below
                     </h1>
                 </>
@@ -48,7 +48,7 @@ export default function LoginConfigTotp({ kcContext, i18n }: Props) {
                         <img
                             src={`data:image/png;base64,${totp.totpSecretQrCode}`}
                             alt="OTP QR code"
-                            className="w-40 h-40 rounded-lg bg-white p-2"
+                            className="w-40 h-40 bg-white p-2"
                         />
                     </div>
                 )}
@@ -56,8 +56,8 @@ export default function LoginConfigTotp({ kcContext, i18n }: Props) {
                 {/* Manual entry key */}
                 {totp.totpSecret && (
                     <div className="flex flex-col gap-1 text-center">
-                        <p className="text-xs text-white/60">{msgStr("loginTotpUnableToScan")}</p>
-                        <code className="text-sm font-mono tracking-widest text-white bg-white/10 rounded px-3 py-1 break-all">
+                        <p className="text-xs text-zinc-600">{msgStr("loginTotpUnableToScan")}</p>
+                        <code className="text-sm font-mono tracking-widest text-zinc-900 bg-white border border-border rounded-lg px-3 py-1 break-all">
                             {totp.totpSecret}
                         </code>
                     </div>

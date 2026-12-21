@@ -53,10 +53,10 @@ export default function Error({ kcContext, i18n }: Props) {
                 displayMessage={false}
                 displayInfo={false}
             >
-                <p className="text-sm text-white/80 leading-6">Taking you back to sign in.</p>
+                <p className="text-sm text-zinc-700 leading-6">Taking you back to sign in.</p>
 
-                <div className="border-t border-white/20 pt-4 text-center mt-6">
-                    <a href={restartUrl} className="text-sm text-white/70 underline underline-offset-4 hover:text-white">
+                <div className="border-t border-border pt-4 text-center mt-6">
+                    <a href={restartUrl} className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900">
                         Continue
                     </a>
                 </div>
@@ -72,16 +72,16 @@ export default function Error({ kcContext, i18n }: Props) {
             displayMessage={false}
             displayInfo={false}
         >
-            <p className="text-sm text-white/80 leading-6">We are sorry, but an error has occurred.</p>
+            <p className="text-sm text-zinc-700 leading-6">We are sorry, but an error has occurred.</p>
 
             {kcContext.message?.summary && (
-                <p className="text-sm text-red-400 leading-6 mt-3">{kcContext.message.summary}</p>
+                <p className="text-sm text-destructive leading-6 mt-3">{kcContext.message.summary}</p>
             )}
 
-            <div className="border-t border-white/20 pt-4 text-center mt-6">
+            <div className="border-t border-border pt-4 text-center mt-6">
                 <a
                     href={returnUrl}
-                    className="text-sm text-white/70 underline underline-offset-4 hover:text-white"
+                    className="text-sm text-zinc-600 underline underline-offset-4 hover:text-zinc-900"
                 >
                     {isCookieError ? "Return to Regtransfers" : "Return to sign in"}
                 </a>

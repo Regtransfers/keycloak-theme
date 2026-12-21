@@ -70,7 +70,7 @@ export default function UpdateAccountInformation({ kcContext, i18n }: Props) {
 
                     return (
                         <div key={attribute.name} className="flex flex-col gap-2">
-                            <Label htmlFor={attribute.name} className="text-white font-medium">
+                            <Label htmlFor={attribute.name} className="font-medium">
                                 {getLabel(attribute.name, attribute.displayName)}
                                 {isRequired && <span className="text-destructive">*</span>}
                             </Label>
@@ -98,7 +98,6 @@ export default function UpdateAccountInformation({ kcContext, i18n }: Props) {
                                 required={isRequired}
                                 aria-invalid={isInvalid}
                                 maxLength={maxLength === undefined ? undefined : Number(maxLength)}
-                                className="bg-white/10 border-white/20 text-white placeholder:text-white/40"
                             />
                             {isInvalid && (
                                 <p className="text-sm text-destructive">

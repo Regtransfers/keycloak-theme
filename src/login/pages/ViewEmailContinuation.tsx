@@ -65,7 +65,7 @@ export default function ViewEmailContinuation({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Waiting for confirmation</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         {auth.attemptedUsername}
                     </h1>
                 </>
@@ -74,11 +74,9 @@ export default function ViewEmailContinuation({ kcContext, i18n }: Props) {
             displayInfo={false}
         >
             <div className="flex flex-col gap-4">
-                <p className="text-sm text-white/80 leading-6">{msg("magicLinkContinuationConfirmation")}</p>
-                <a
-                    href={url.loginRestartFlowUrl}
-                    className="text-center text-sm text-white/70 underline underline-offset-4 hover:text-white"
-                >
+                <p className="text-sm text-zinc-700 leading-6">{msg("magicLinkContinuationConfirmation")}</p>
+                {/* self-center so the link (and its underline) is only as wide as its text */}
+                <a href={url.loginRestartFlowUrl} className="self-center text-sm">
                     Try another way
                 </a>
             </div>

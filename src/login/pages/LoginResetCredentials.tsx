@@ -29,7 +29,7 @@ export default function LoginResetCredentials({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Reset your password</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         Enter your email address and we'll send you an email to reset your password
                     </h1>
                 </>
@@ -71,8 +71,8 @@ export default function LoginResetCredentials({ kcContext, i18n }: Props) {
                     Continue
                 </Button>
 
-                <p className="text-center text-sm text-white/70">
-                    <a href={signInUrl} className="underline underline-offset-4 text-white">
+                <p className="text-center text-sm text-zinc-600">
+                    <a href={signInUrl} className="underline underline-offset-4 text-zinc-900">
                         Back to sign in
                     </a>
                 </p>

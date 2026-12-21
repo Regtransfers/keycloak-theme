@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from "react";
+import { Suspense } from "react";
 import type { KcContext } from "./KcContext";
 import { useI18n } from "./i18n";
 import DefaultPage from "keycloakify/account/DefaultPage";
@@ -11,14 +11,6 @@ export default function KcPage(props: { kcContext: KcContext }) {
     const { kcContext } = props;
 
     const { i18n } = useI18n({ kcContext });
-
-    useEffect(() => {
-        if (kcContext.themeName.endsWith("-dark")) {
-            document.body.classList.add("theme-dark", "dark");
-        } else {
-            document.body.classList.remove("theme-dark", "dark");
-        }
-    }, [kcContext.themeName]);
 
     return (
         <Suspense>

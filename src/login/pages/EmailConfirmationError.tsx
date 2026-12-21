@@ -20,7 +20,7 @@ export default function EmailConfirmationError({ kcContext, i18n }: Props) {
             displayMessage
             displayInfo={false}
         >
-            <p className="text-sm text-white/80 leading-6">{msg("magicLinkHasBeenUsed")}</p>
+            <p className="text-sm text-zinc-700 leading-6">{msg("magicLinkHasBeenUsed")}</p>
         </Template>
     );
 }

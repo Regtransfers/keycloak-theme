@@ -39,7 +39,7 @@ export default function UpdateUserProfile({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Update your details</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         Please confirm or complete the fields below to continue
                     </h1>
                 </>
@@ -130,7 +130,7 @@ export default function UpdateUserProfile({ kcContext, i18n }: Props) {
                             value="true"
                             checked={marketingConsent}
                             onChange={(e) => setMarketingConsent(e.target.checked)}
-                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-primary"
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-input text-primary"
                         />
                         <Label htmlFor="marketingConsent" className="font-normal cursor-pointer leading-snug">
                             Please send me special offers, discounts and number plates that may be relevant to me. I understand I can unsubscribe at any time.

@@ -65,7 +65,7 @@ export default function IdpReviewUserProfile({ kcContext, i18n }: Props) {
             headerNode={
                 <>
                     <p className="kc-display-heading font-bold font-[Roboto]">Finish joining with {providerName}</p>
-                    <h1 className="text-[0.9375rem] font-normal text-white/80 mt-1 font-[Arimo]">
+                    <h1 className="text-[0.9375rem] font-normal text-zinc-700 mt-1 font-[Arimo]">
                         Just one more detail and your {providerName} sign-up will be complete
                     </h1>
                 </>
