@@ -93,7 +93,7 @@ Storybook stays put. A sign-in completed in a different browser or device cannot
 
 Tests: `npm test` (unit, includes the loader in jsdom), `npm run check-build` (after a build),
 `PW_CHANNEL=chrome npm run e2e -- --project=static-chromium` (real browser, local), and the
-real-Keycloak run in CI (`.github/workflows/verify.yml`), which also gates every release tag.
+real-Keycloak run in CI (`.github/workflows/verify.yml`).
 
 ## Terminology
 
@@ -103,6 +103,7 @@ real-Keycloak run in CI (`.github/workflows/verify.yml`), which also gates every
 ## Estate context
 
 Part of the Regtransfers identity estate. Customer auth = Keycloak (this theme).
-Deployments go through the **flux** repo (kustomize + SOPS) — never hand-applied.
+A merge to `master` releases through Azure DevOps, with a manual approval for production
+(`docs/releasing.md`). Flux image automation sets the tag — never edit it by hand.
 Other repos in the estate (graph proxy, feature-flag service, etc.) are not present
 here; this file covers only `keycloak-theme`.

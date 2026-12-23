@@ -1,0 +1,40 @@
+# One release stage: gives this run's image the tag that the next environment's flux image policy
+# selects. The image is copied inside the registry, never rebuilt, so every environment runs the
+# same digest. The approvals and checks on the Azure DevOps environment gate the stage.
+parameters:
+  - name: stageName
+    type: string
+  - name: displayName
+    type: string
+  - name: environment
+    type: string
+  - name: dependsOn
+    type: string
+  - name: fromTag
+    type: string
+  - name: toTag
+    type: string
+
+stages:
+  - stage: ${{ parameters.stageName }}
+    displayName: ${{ parameters.displayName }}
+    dependsOn: ${{ parameters.dependsOn }}
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
+    jobs:
+      - deployment: Promote
+        displayName: Tag the image for ${{ parameters.environment }}
+        pool:
+          name: BlueMountain-PROD
+        environment: ${{ parameters.environment }}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: release-scripts
+                - task: Bash@3
+                  displayName: Tag the image in the registry
+                  inputs:
+                    targetType: filePath
+                    filePath: $(Pipeline.Workspace)/release-scripts/promote.sh
+                    arguments: $(imageRepository) ${{ parameters.fromTag }} ${{ parameters.toTag }}

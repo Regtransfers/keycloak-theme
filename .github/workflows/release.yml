@@ -55,8 +55,7 @@ jobs:
       - name: Checksums
         run: sha256sum theme-jars/*.jar
 
-      # flux downloads keycloak-theme-for-kc-all-other-versions.jar and regtransfers-keycloak-provider.jar
-      # from the release by these exact names. Do not rename them.
+      # New releases are deployed as an image, not from here: docs/releasing.md.
       #
       # GitHub's own CLI, not a third-party action: this is the only step that holds a write token.
       # `gh release create` refuses a tag that already has a release, so a re-run or a moved tag can
