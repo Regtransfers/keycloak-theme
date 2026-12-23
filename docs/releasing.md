@@ -35,7 +35,8 @@ docker build --target e2e -t keycloak-theme-e2e:local .
 scripts/verify-image.sh keycloak-theme:local keycloak-theme-e2e:local
 ```
 
-`KEYCLOAK_IMAGE` in that script must match the version the environments run. Change it with the server.
+`KEYCLOAK_IMAGE` in that script and in `.github/workflows/verify.yml` must match the version the
+environments run. Change both with the server.
 
 ## Approving production
 

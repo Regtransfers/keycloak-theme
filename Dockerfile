@@ -31,7 +31,7 @@ WORKDIR /src
 COPY --from=build /src /src
 ENV CI=1
 
-FROM alpine:3.24 AS release
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS release
 # Made first: ADD and COPY would otherwise give the folder their file mode, and no one could open it.
 RUN mkdir -m 0755 /providers
 # Customer sign-in depends on this provider (the email one-time code). Changing the version can change

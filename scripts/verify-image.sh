@@ -86,7 +86,8 @@ get "http://127.0.0.1:8080/realms/e2e/verify-email/status?client_id=e2e-client&t
   || fail "The provider jar did not answer at /realms/e2e/verify-email/status"
 
 # Keycloak logs one KC-SERVICES0047 warning for each custom provider it loads.
-docker logs "$name" 2>&1 | grep -q 'KC-SERVICES0047: ext-email-otp ' \
+# Not grep -q: it stops reading early, which fails `docker logs` and, with pipefail, the check.
+docker logs "$name" 2>&1 | grep 'KC-SERVICES0047: ext-email-otp ' >/dev/null \
   || fail "Keycloak did not load the magic-link provider (ext-email-otp)"
 
 docker run --rm --network "container:$name" --ipc host \

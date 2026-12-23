@@ -9,7 +9,7 @@ Hand-maintained project memory for this repo. Keep it concise and current.
 
 `~/Github/keycloak-theme` · **React 18 + Vite + Keycloakify**. A custom Keycloak
 **login UI** *and* a fully **branded email theme** (keycloakify-emails + jsx-email).
-Deploys into the Keycloak instance (flux: `infrastructure/base/controllers/keycloak`;
+Deploys into the Keycloak instance (flux: `infrastructure/<env>/controllers/keycloak`;
 `identity.regtransfers.net`).
 
 ## Stack / versions
@@ -104,6 +104,7 @@ real-Keycloak run in CI (`.github/workflows/verify.yml`).
 
 Part of the Regtransfers identity estate. Customer auth = Keycloak (this theme).
 A merge to `master` releases through Azure DevOps, with a manual approval for production
-(`docs/releasing.md`). Flux image automation sets the tag — never edit it by hand.
+(`docs/releasing.md`). Flux image automation sets the tag; only the emergency
+rollback in that document edits it by hand.
 Other repos in the estate (graph proxy, feature-flag service, etc.) are not present
 here; this file covers only `keycloak-theme`.

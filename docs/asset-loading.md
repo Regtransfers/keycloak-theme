@@ -166,6 +166,6 @@ curl -sI "$U?kcr=2" | grep -i cf-cache-status
 | `src/loader/assetRetry.test.ts` (Vitest, jsdom) | The loader's decisions: what it reacts to, the schedule, one attempt at a time, the remembered token, the notice, the forbidden text. | Anything a real browser does: fetching, caching, running the bundle, navigating. |
 | `scripts/check-build.mjs` | The built page and every generated template have the loader, once and unaltered, ahead of the two tags; the jar holds exactly the two files; no FreeMarker syntax leaked. | That FreeMarker renders it. |
 | `e2e/static` (Playwright; Chrome locally, plus Firefox and WebKit in CI) | Real-browser behaviour against a local stand-in for Keycloak behind Cloudflare, with the real HTTP cache: cached 404s, mixed pods, total failure, recovery in place, the button. | FreeMarker, real Keycloak pages, Cloudflare. |
-| `e2e/keycloak` (Playwright, CI only) | The built jar renders in real Keycloak 26.7.3 and the loader recovers there, including on a page that answers a form post and under the `<base>` tag Keycloakify adds. | The browser cache (request interception switches it off) and Cloudflare. |
+| `e2e/keycloak` (Playwright, CI only) | The built jar renders in real Keycloak 26.8.2 and the loader recovers there, including on a page that answers a form post and under the `<base>` tag Keycloakify adds. | The browser cache (request interception switches it off) and Cloudflare. |
 
 Cloudflare's behaviour exists only in production; staging is not behind it.

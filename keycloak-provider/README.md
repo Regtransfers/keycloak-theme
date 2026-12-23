@@ -40,12 +40,10 @@ mvn -f keycloak-provider/pom.xml clean package
 # → keycloak-provider/target/regtransfers-keycloak-provider.jar
 ```
 
-CI (`.github/workflows/release.yml`) builds this on every `v*` tag and attaches
-`regtransfers-keycloak-provider.jar` to the GitHub Release.
+The release image build (`Dockerfile`) builds it the same way.
 
 ## Deploy
 
-The flux Keycloak CR init-container `wget`s release JARs into
-`/opt/keycloak/providers`. Add a line pulling
-`regtransfers-keycloak-provider.jar` from the matching release tag. With
+The release image carries this jar with the theme, and Keycloak's init container
+copies both into `/opt/keycloak/providers`: see `docs/releasing.md`. With
 `startOptimized: false`, Keycloak augments (discovers providers) on pod start.

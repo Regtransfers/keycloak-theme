@@ -15,13 +15,15 @@ trigger:
   paths:
     exclude:
       - "*.md"
+      - "**/*.md"
       - docs
       - e2e
       - .github
       - .storybook
 
-# Pull requests are checked by GitHub Actions (.github/workflows/pr-checks.yml). Keep this off: the
-# repo is public, and this pipeline runs on our own agents.
+# Pull requests are checked by GitHub Actions (.github/workflows/pr-checks.yml). The repo is public and
+# this pipeline runs on our own agents, so the definition in Azure DevOps must have no pull request
+# trigger either: a pull request can edit this line.
 pr: none
 
 stages:
@@ -54,6 +56,11 @@ stages:
           - bash: scripts/verify-image.sh "$RELEASEIMAGE" "$E2EIMAGE"
             displayName: Test the image in real Keycloak
 
+          - publish: $(Build.SourcesDirectory)/deploy/release-scripts
+            artifact: release-scripts
+            displayName: Publish the release scripts
+
+          # Last step that can fail: a re-run after a push would replace the tag with a new build.
           - bash: |
               set -euo pipefail
               case "$REPOSITORY" in
@@ -65,7 +72,7 @@ stages:
               target="$REPOSITORY:$BUILD_BUILDNUMBER-alpha"
               docker tag "$RELEASEIMAGE" "$target"
               docker push "$target"
-              docker image rm "$target"
+              docker image rm "$target" || true
             displayName: Publish as -alpha (development)
             condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
             env:
@@ -74,10 +81,6 @@ stages:
           - bash: docker image rm --force "$RELEASEIMAGE" "$E2EIMAGE" || true
             displayName: Remove the local images
             condition: always()
-
-          - publish: $(Build.SourcesDirectory)/deploy/release-scripts
-            artifact: release-scripts
-            displayName: Publish the release scripts
 
   - template: promote-stage.yml
     parameters:
