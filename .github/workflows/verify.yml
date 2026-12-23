@@ -6,7 +6,7 @@ on:
   workflow_call:
 
 env:
-  KEYCLOAK_IMAGE: quay.io/keycloak/keycloak:26.7.3
+  KEYCLOAK_IMAGE: quay.io/keycloak/keycloak:26.8.2
   THEME_JAR: dist_keycloak/keycloak-theme-for-kc-all-other-versions.jar
   THEME_JAR_KC_22_TO_25: dist_keycloak/keycloak-theme-for-kc-22-to-25.jar
   PROVIDER_JAR: keycloak-provider/target/regtransfers-keycloak-provider.jar

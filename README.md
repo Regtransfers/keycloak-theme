@@ -112,17 +112,14 @@ CSS class names are available via the `ClassKey` type from `keycloakify/login`.
 
 ## Deployment
 
-Pushing to `master` builds the Storybook and deploys it to GitHub Pages. (That workflow also uploads a
-JAR as a build artifact. It has not been through the checks below: deploy only JARs from a release.)
+A merge to `master` builds a container image, tests it in a real Keycloak and deploys it to development
+and staging. Production waits for a person to approve it in Azure DevOps. The steps are in
+[docs/releasing.md](docs/releasing.md).
 
-A release is a tag. Bump `version` in `package.json` in its own commit, then push the tag `v<version>`
-(the workflow refuses a tag that does not match). GitHub Actions builds the theme, runs the unit tests,
-the build checks and the browser tests, including a run of the built JAR in real Keycloak, and
-publishes exactly the JARs it tested. Pull requests run the same checks.
+Read [docs/asset-loading.md](docs/asset-loading.md) before changing the build: it explains why the page
+is one script and one stylesheet with an inline retry loader.
 
-Rolling a release out safely, and why the page is built as one script and one stylesheet with an
-inline retry loader, is in [docs/asset-loading.md](docs/asset-loading.md). Read it before changing the
-build.
+Pushing to `master` also deploys the Storybook to GitHub Pages.
 
 To load the JAR into Keycloak:
 

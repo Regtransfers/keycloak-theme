@@ -1,0 +1,102 @@
+# Builds the theme image from master and releases it: development, staging, then production once a
+# person approves. What each stage does and how to approve or undo a release: docs/releasing.md.
+#
+# The build number is part of the deploy contract. The image policies in the flux repo match
+# yyyyMMdd.rr with "-alpha", "-beta" or no suffix and pick the highest, so do not change this format.
+name: $(Date:yyyyMMdd).$(Rev:rr)
+
+# imageRepository (registry and image name) is a variable on the pipeline definition in Azure DevOps.
+
+# A release restarts Keycloak, so changes that cannot alter the image do not start one.
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    exclude:
+      - "*.md"
+      - "**/*.md"
+      - docs
+      - e2e
+      - .github
+      - .storybook
+
+# Pull requests are checked by GitHub Actions (.github/workflows/pr-checks.yml). The repo is public and
+# this pipeline runs on our own agents, so the definition in Azure DevOps must have no pull request
+# trigger either: a pull request can edit this line.
+pr: none
+
+stages:
+  - stage: Build
+    displayName: Build and test
+    jobs:
+      - job: Image
+        displayName: Build, test and publish the image
+        timeoutInMinutes: 30
+        pool:
+          name: BlueMountain-PROD
+        variables:
+          releaseImage: keycloak-theme-build:$(Build.BuildId)
+          e2eImage: keycloak-theme-e2e:$(Build.BuildId)
+        steps:
+          - checkout: self
+            clean: true
+
+          - bash: |
+              set -euo pipefail
+              docker build --pull --target release \
+                --label "org.opencontainers.image.revision=$BUILD_SOURCEVERSION" \
+                --label "org.opencontainers.image.version=$BUILD_BUILDNUMBER" \
+                --tag "$RELEASEIMAGE" .
+              docker build --target e2e --tag "$E2EIMAGE" .
+            displayName: Build the image and run the unit tests
+            env:
+              DOCKER_BUILDKIT: "1"
+
+          - bash: scripts/verify-image.sh "$RELEASEIMAGE" "$E2EIMAGE"
+            displayName: Test the image in real Keycloak
+
+          - publish: $(Build.SourcesDirectory)/deploy/release-scripts
+            artifact: release-scripts
+            displayName: Publish the release scripts
+
+          # Last step that can fail: a re-run after a push would replace the tag with a new build.
+          - bash: |
+              set -euo pipefail
+              case "$REPOSITORY" in
+                ''|'$('*)
+                  echo "##vso[task.logissue type=error]The pipeline variable imageRepository is not set."
+                  exit 1
+                  ;;
+              esac
+              target="$REPOSITORY:$BUILD_BUILDNUMBER-alpha"
+              docker tag "$RELEASEIMAGE" "$target"
+              docker push "$target"
+              docker image rm "$target" || true
+            displayName: Publish as -alpha (development)
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
+            env:
+              REPOSITORY: $(imageRepository)
+
+          - bash: docker image rm --force "$RELEASEIMAGE" "$E2EIMAGE" || true
+            displayName: Remove the local images
+            condition: always()
+
+  - template: promote-stage.yml
+    parameters:
+      stageName: Staging
+      displayName: Release to staging
+      environment: KeycloakTheme-Staging
+      dependsOn: Build
+      fromTag: $(Build.BuildNumber)-alpha
+      toTag: $(Build.BuildNumber)-beta
+
+  # Waits for the approval on the KeycloakTheme-Production environment.
+  - template: promote-stage.yml
+    parameters:
+      stageName: Production
+      displayName: Release to production
+      environment: KeycloakTheme-Production
+      dependsOn: Staging
+      fromTag: $(Build.BuildNumber)-beta
+      toTag: $(Build.BuildNumber)

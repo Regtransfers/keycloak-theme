@@ -10,7 +10,7 @@ On 05-10-2026 release 2.0.10 left the production sign-in page blank for about fi
 thing had happened, unnoticed, on 29-09-2026 with 2.0.8. The build was sound both times. The cause was
 how a release reaches the browser:
 
-1. Production runs three Keycloak pods. Each one downloads its own copy of the theme jar, and a release
+1. Production runs three Keycloak pods. Each one loads its own copy of the theme jar, and a release
    restarts them one at a time. For about a minute, old and new pods answer requests side by side, and
    nothing keeps a browser on the pod that served its page.
 2. Built files have a hash of their content in their names. A release that changes the JavaScript
@@ -119,24 +119,22 @@ Details that matter:
 
 ## Releasing
 
-1. Bump `version` in `package.json` in its own commit (`chore: bump version to X`). The release
-   workflow refuses a tag that does not match it. **Versions so far:** 2.1.0 (06-10-2026) was the first
-   release with the loader, 2.1.1 the first with the "Check your email" change, 2.3.0 the first
-   with the house-style sign-in pages. The tags `v2.0.10`
-   (cut without a bump, so `package.json` stayed at 2.0.9) and `v2.2.0` (cut, then renumbered as
-   2.1.1 before anything deployed it) exist and must never be reused or moved.
-2. Tag `vX`. The workflow builds, runs every check below, and publishes exactly the jars it built. The
-   theme jar production uses and the provider jar are both started in a real Keycloak first; the
-   kc-22-to-25 jar is only build-checked. It refuses to publish to a tag that already has a release.
-3. Change the jar address in the flux repo for **staging only**. Walk through sign-in there.
-4. Production in the 21:30 to 02:00 window. While the pods restart:
-   - Do not request the new files through the public address to "see if they are up". One request that
-     lands on an old pod is cached as a 404 for three minutes for everyone.
-   - A few 404s at the origin for the new file names are expected. Retries carry `kcr=`. While old
-     pods are still serving, any single retry can land on one, so expect chains of several attempts
-     and the occasional notice. They should stop within about a minute of the last old pod going.
-   - If the page misbehaves, wait until the last old pod has stopped plus three minutes before deciding
-     anything. Reverting mid-restart adds a third version to the mix.
+The steps, the production approval and how to undo a release are in [releasing.md](releasing.md).
+
+**Versions so far:** 2.1.0 (06-10-2026) was the first release with the loader, 2.1.1 the first with the
+"Check your email" change, 2.3.0 the first with the house-style sign-in pages. The tags `v2.0.10` (cut
+without a bump, so `package.json` stayed at 2.0.9) and `v2.2.0` (cut, then renumbered as 2.1.1 before
+anything deployed it) exist and must never be reused or moved.
+
+Release to production in the 21:30 to 02:00 window. While the pods restart:
+
+- Do not request the new files through the public address to "see if they are up". One request that
+  lands on an old pod is cached as a 404 for three minutes for everyone.
+- A few 404s at the origin for the new file names are expected. Retries carry `kcr=`. While old
+  pods are still serving, any single retry can land on one, so expect chains of several attempts
+  and the occasional notice. They should stop within about a minute of the last old pod going.
+- If the page misbehaves, wait until the last old pod has stopped plus three minutes before deciding
+  anything. Reverting mid-restart adds a third version to the mix.
 
 Useful Loki queries (counts only; never print request paths from the auth host, they can carry
 sign-in tokens):
@@ -168,6 +166,6 @@ curl -sI "$U?kcr=2" | grep -i cf-cache-status
 | `src/loader/assetRetry.test.ts` (Vitest, jsdom) | The loader's decisions: what it reacts to, the schedule, one attempt at a time, the remembered token, the notice, the forbidden text. | Anything a real browser does: fetching, caching, running the bundle, navigating. |
 | `scripts/check-build.mjs` | The built page and every generated template have the loader, once and unaltered, ahead of the two tags; the jar holds exactly the two files; no FreeMarker syntax leaked. | That FreeMarker renders it. |
 | `e2e/static` (Playwright; Chrome locally, plus Firefox and WebKit in CI) | Real-browser behaviour against a local stand-in for Keycloak behind Cloudflare, with the real HTTP cache: cached 404s, mixed pods, total failure, recovery in place, the button. | FreeMarker, real Keycloak pages, Cloudflare. |
-| `e2e/keycloak` (Playwright, CI only) | The built jar renders in real Keycloak 26.7.3 and the loader recovers there, including on a page that answers a form post and under the `<base>` tag Keycloakify adds. | The browser cache (request interception switches it off) and Cloudflare. |
+| `e2e/keycloak` (Playwright, CI only) | The built jar renders in real Keycloak 26.8.2 and the loader recovers there, including on a page that answers a form post and under the `<base>` tag Keycloakify adds. | The browser cache (request interception switches it off) and Cloudflare. |
 
 Cloudflare's behaviour exists only in production; staging is not behind it.
